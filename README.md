@@ -50,17 +50,20 @@ Evidence: [initial route hold](CNN_INFERENCE_ENGINE_GitHub/CNN_INFERENCE_ENGINE_
 ## Physical implementation flow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 280, "padding": 25, "nodeSpacing": 50, "rankSpacing": 35}}}%%
 flowchart TD
-    A["Mapped Netlist<br/>and SDC"]
-    B["Import and<br/>Floorplanning"]
+    A["Mapped Netlist + SDC"]
+    B["Import and Floorplanning"]
     C["Power Planning"]
-    D["Placement and<br/>Legalization"]
-    E["CTS and Post-CTS<br/>Optimization"]
-    F["Global and<br/>Detailed Routing"]
-    G["Post-Route Hold<br/>Optimization"]
-    H["Filler Insertion<br/>and Verification"]
+    D["Placement and Legalization"]
+    E["CTS and Post-CTS Optimization"]
+    F["Global and Detailed Routing"]
+    G["Post-Route Hold Optimization"]
+    H["Filler Insertion and Verification"]
+
     A --> B --> C --> D --> E --> F --> G --> H
 ```
+
 
 | Floorplan and power grid | Placement | Clock network |
 |:---:|:---:|:---:|
