@@ -1,10 +1,10 @@
 # CNN Inference Engine | Physical Design
 
-**140 MHz â€¢ GPDK045 (45 nm) â€¢ Cadence Innovus**
+**140 MHz | GPDK045 (45 nm) | Cadence Innovus**
 
 A large-scale, standard-cell ASIC physical implementation of a CNN inference engine, from a technology-mapped synthesis handoff through floorplanning, power planning, placement, clock tree synthesis, routing, timing closure and filler insertion.
 
-**Physical Design:** Nguyen Phu Trong
+**Author:** Nguyen Phu Trong
 
 <p align="center">
   <img src="LAYOUT/08.%20post-route-final-layout.png" alt="Final routed layout in Cadence Innovus" width="620">
@@ -18,7 +18,7 @@ A large-scale, standard-cell ASIC physical implementation of a CNN inference eng
 |---|---:|
 | Target clock frequency | 140 MHz |
 | Clock period | 7.143 ns |
-| Core size / area | 2736.6 Ă— 2736.0 Âµm / 7.487 mmÂ² |
+| Core size / area | 2736.6 &times; 2736.0 &micro;m / 7.487 mm&sup2; |
 | Instances (excluding fillers) | 1,221,813 |
 | Sequential cells | 288,309 |
 | Signal I/O pins | 134 |
@@ -33,7 +33,7 @@ A large-scale, standard-cell ASIC physical implementation of a CNN inference eng
 | Innovus internal routing DRC / antenna | 0 / 0 |
 | Signal and PG connectivity | PASS |
 
-The physical implementation meets setup and hold timing at 140 MHz in the configured analysis views. These are **implementation-level results, not full foundry sign-off**. The 0.150 ns CTS slew target has a small number of reported target exceptions; see [verification limitations](DOCS/VERIFICATION_LIMITATIONS.md).
+The physical implementation meets setup and hold timing at 140 MHz in the configured analysis views. These are **implementation-level results, not full foundry sign-off**. The 0.150 ns CTS slew target has 97 reported clock-pin target exceptions with very small reported excess; see [verification limitations](DOCS/VERIFICATION_LIMITATIONS.md).
 
 ## Timing closure
 
@@ -41,16 +41,16 @@ Detailed routing introduced **9,333 hold-violating paths**. Two hold-optimizatio
 
 | Hold metric | Initial route | RouteOpt baseline | Final post-filler |
 |---|---:|---:|---:|
-| WNS | âˆ’0.302 ns | âˆ’0.029 ns | **+0.007 ns** |
-| TNS | âˆ’504.017 ns | âˆ’0.493 ns | **0 ns** |
+| WNS | -0.302 ns | -0.029 ns | **+0.007 ns** |
+| TNS | -504.017 ns | -0.493 ns | **0 ns** |
 | Violating paths | 9,333 | 59 | **0** |
 
-Evidence: [initial route hold](speed_area_opt_github/OUTPUTS/reports/04.route/initial_route_hold_hold.summary.rpt) Â· [RouteOpt baseline](speed_area_opt_github/OUTPUTS/reports/05.post_route_opt/route_opt_baselibe_hold_hold.summary.rpt) Â· [final hold](speed_area_opt_github/OUTPUTS/reports/06.filler/final_post_filler_hold.summary.rpt) Â· [final setup](speed_area_opt_github/OUTPUTS/reports/06.filler/final_post_filler.summary.rpt)
+Evidence: [initial route hold](speed_area_opt_github/OUTPUTS/reports/04.route/initial_route_hold_hold.summary.rpt) | [RouteOpt baseline](speed_area_opt_github/OUTPUTS/reports/05.post_route_opt/route_opt_baselibe_hold_hold.summary.rpt) | [final hold](speed_area_opt_github/OUTPUTS/reports/06.filler/final_post_filler_hold.summary.rpt) | [final setup](speed_area_opt_github/OUTPUTS/reports/06.filler/final_post_filler.summary.rpt)
 
 ## Physical implementation flow
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Mapped netlist + SDC] --> B[Import and floorplan]
     B --> C[Power planning]
     C --> D[Placement and legalization]
@@ -75,7 +75,7 @@ See [Implementation Flow](DOCS/IMPLEMENTATION_FLOW.md) for stage decisions, chec
 - **Top:** `CNN_Inference_Engine`
 - **Technology:** GPDK045, 45 nm, standard cells; no hard macros
 - **Tools:** Cadence Genus 25.12-s067_1 (synthesis handoff), Innovus 25.12-s079_1 (physical implementation)
-- **Architecture:** 864 processing elements (9 Ă— 96), 16-bit datapath, 9 line memories, one primary clock domain
+- **Architecture:** 864 processing elements (9 &times; 96), 16-bit datapath, 9 line memories, one primary clock domain
 - **MMMC:** slow-library setup / fast-library hold, shared nominal RC corner
 - **Scope:** emphasis on netlist-to-layout implementation and physical timing closure; original RTL is not claimed as original work here.
 
