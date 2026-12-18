@@ -50,14 +50,18 @@ Evidence: [initial route hold](speed_area_opt_github/OUTPUTS/reports/04.route/in
 ## Physical implementation flow
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 280, "padding": 25, "nodeSpacing": 50, "rankSpacing": 35}}}%%
 flowchart TD
-    A[Mapped netlist + SDC] --> B[Import and floorplan]
-    B --> C[Power planning]
-    C --> D[Placement and legalization]
-    D --> E[CTS and post-CTS optimization]
-    E --> F[Global and detailed routing]
-    F --> G[Post-route hold optimization]
-    G --> H[Filler insertion and verification]
+    A["Mapped Netlist + SDC"]
+    B["Import and Floorplanning"]
+    C["Power Planning"]
+    D["Placement and Legalization"]
+    E["CTS and Post-CTS Optimization"]
+    F["Global and Detailed Routing"]
+    G["Post-Route Hold Optimization"]
+    H["Filler Insertion and Verification"]
+
+    A --> B --> C --> D --> E --> F --> G --> H
 ```
 
 | Floorplan and power grid | Placement | Clock network |
