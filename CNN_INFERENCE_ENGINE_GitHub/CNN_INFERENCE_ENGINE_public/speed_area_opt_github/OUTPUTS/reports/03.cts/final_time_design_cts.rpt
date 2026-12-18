@@ -1,0 +1,14 @@
+*** time_design #2 [begin] () : totSession cpu/real = 0:34:11.9/0:27:20.2 (1.3), mem = 9083.0M
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=9187.8M)
+Saving timing graph ...
+**INFO: TG backup dir: <ARCHIVED_RUN>/[temporary_directory_redacted]/opt_timing_graph_ry3ytN
+**INFO: Disk Usage:
+Filesystem                  1K-blocks      Used  Available Use% Mounted on
+/dev/mapper/almalinux-data 7314651136 483840752 6830810384   7% /data
+Done save timing graph
+**INFO: Disk Usage:
+Filesystem                  1K-blocks      Used  Available Use% Mounted on
+/dev/mapper/almalinux-data 7314651136 484188620 6830462516   7% /data
+

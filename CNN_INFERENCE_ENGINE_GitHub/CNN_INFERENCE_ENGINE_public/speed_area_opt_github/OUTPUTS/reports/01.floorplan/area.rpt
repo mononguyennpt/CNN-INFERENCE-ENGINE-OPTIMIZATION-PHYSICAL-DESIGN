@@ -1,0 +1,4 @@
+    Hinst Name       Module Name          Inst Count           Total Area
+----------------------------------------------------------------------
+CNN_Inference_Engine                         1226734          4649834.779
+  kpu_inst           KPU_cluster             1226070          4647818.253

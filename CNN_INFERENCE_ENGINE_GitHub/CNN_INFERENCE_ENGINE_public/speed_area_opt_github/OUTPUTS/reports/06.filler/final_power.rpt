@@ -1,0 +1,97 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 25.12-s079_1 (64bit) 11/18/2025 12:56 (Linux 4.18.0-305.el8.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-17 20:58:48 (2026-Dec-17 13:58:48 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: CNN_Inference_Engine
+*
+*	Liberty Libraries used: 
+*	        VIEW_SETUP: <ARCHIVED_RUN>/dbs/filler.db/libs/mmmc/slow.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:       1.08 
+*
+*       Power View : VIEW_SETUP
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile <ARCHIVED_RUN>/OUTPUTS/reports/final_verification/power/final_power.rpt -view VIEW_SETUP
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:      496.61096185 	   73.8226%
+Total Switching Power:     175.94342096 	   26.1545%
+Total Leakage Power:         0.15384923 	    0.0229%
+Total Power:               672.70823204 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                         379.4        14.2     0.06797       393.6       58.52 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                        106         117     0.08412       223.1       33.16 
+Clock (Combinational)              11.22       44.75     0.00175       55.97       8.321 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                              496.6       175.9      0.1538       672.7         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                      1.08      496.6       175.9      0.1538       672.7         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+cnn_clk                            11.22       44.75     0.00175       55.97       8.321 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)       11.22       44.75     0.00175       55.97       8.321 
+-----------------------------------------------------------------------------------------
+Clock: cnn_clk
+Clock Period: 0.007143 usec 
+Clock Toggle Rate:   279.9999 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power: kpu_inst/CTS_ccl_buf_03073 (CLKBUFX20):          0.02435 
+*                Highest Leakage Power:         CTS_ccl_buf_03091 (CLKBUFX20):        8.403e-07 
+*          Total Cap:      5.86964e-09 F
+*          Total instances in design: 1221813
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

@@ -1,0 +1,9 @@
+* text=auto
+*.tcl text eol=lf
+*.sdc text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.rpt text
+*.sha256 text eol=lf
+*.png binary
+*.gz binary

@@ -1,0 +1,43 @@
+# Authorized private source inputs (not distributed)
+**/INPUTS/rtl/*.sv
+**/INPUTS/rtl/*.v
+**/INPUTS/syn2pd/netlist/*.v
+**/INPUTS/syn2pd/netlist/*.vg
+# Licensed technology inputs
+**/PDK/
+**/pdk/
+**/*.lib
+**/*.lef
+**/*.tf
+**/qrcTechFile*
+**/capTable*
+**/qrc.conf
+**/mapFile
+# Replay/checkpoint data and logs
+/runs/
+**/dbs/
+**/*.db
+**/*.db/
+**/*.enc
+**/*.enc.dat/
+**/*.gds
+**/*.gdsii
+**/*.spef
+**/*.def
+**/*.log
+**/logs/
+**/command_history/
+**/private_recovery/
+**/.cadence/
+**/.innovus/
+**/.genus/
+**/timingReports/
+# Local editing and credentials
+.env
+.env.*
+*.pem
+*.key
+*.lic
+__pycache__/
+.DS_Store
+Thumbs.db

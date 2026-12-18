@@ -1,0 +1,17 @@
+
+ 	 Check Design Report (c)
+	 ------------------- 
+
+ Unloaded Pin(s), Port(s)
+ -------------------------
+No unloaded sequential element in 'CNN_Inference_Engine'
+
+design 'CNN_Inference_Engine' has the following unloaded port(s)
+port:CNN_Inference_Engine/layer_comp_type[2]
+port:CNN_Inference_Engine/layer_comp_type[1]
+port:CNN_Inference_Engine/layer_comp_type[0]
+port:CNN_Inference_Engine/dram_W_valid
+port:CNN_Inference_Engine/dram_B_valid
+Total number of unloaded ports in design 'CNN_Inference_Engine' : 5
+
+  Done Checking the design.

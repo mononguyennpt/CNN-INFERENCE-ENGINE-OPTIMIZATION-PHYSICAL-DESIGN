@@ -1,0 +1,105 @@
+# CNN Inference Engine | Physical Design
+
+**140 MHz â€¢ GPDK045 (45 nm) â€¢ Cadence Innovus**
+
+A large-scale, standard-cell ASIC physical implementation of a CNN inference engine, from a technology-mapped synthesis handoff through floorplanning, power planning, placement, clock tree synthesis, routing, timing closure and filler insertion.
+
+**Physical Design:** Nguyen Phu Trong
+
+<p align="center">
+  <img src="LAYOUT/08.%20post-route-final-layout.png" alt="Final routed layout in Cadence Innovus" width="620">
+</p>
+
+*Final routed layout of the implemented design.*
+
+## Results
+
+| Metric | Final result |
+|---|---:|
+| Target clock frequency | 140 MHz |
+| Clock period | 7.143 ns |
+| Core size / area | 2736.6 Ă— 2736.0 Âµm / 7.487 mmÂ² |
+| Instances (excluding fillers) | 1,221,813 |
+| Sequential cells | 288,309 |
+| Signal I/O pins | 134 |
+| Clock buffers | 3,100 |
+| Clock skew (setup / hold corner) | 79 / 64 ps |
+| Setup WNS / TNS | +0.675 ns / 0 ns |
+| Hold WNS / TNS | +0.007 ns / 0 ns |
+| Setup / hold violating paths | 0 / 0 |
+| Electrical DRVs (timing report) | 0 |
+| Cell density (excluding / including fillers) | 59.884% / 99.248% |
+| Estimated post-route power | 672.708 mW |
+| Innovus internal routing DRC / antenna | 0 / 0 |
+| Signal and PG connectivity | PASS |
+
+The physical implementation meets setup and hold timing at 140 MHz in the configured analysis views. These are **implementation-level results, not full foundry sign-off**. The 0.150 ns CTS slew target has a small number of reported target exceptions; see [verification limitations](DOCS/VERIFICATION_LIMITATIONS.md).
+
+## Timing closure
+
+Detailed routing introduced **9,333 hold-violating paths**. Two hold-optimization passes resolved these without degrading the reported setup WNS of +0.675 ns. Final post-filler timing confirms closure.
+
+| Hold metric | Initial route | RouteOpt baseline | Final post-filler |
+|---|---:|---:|---:|
+| WNS | âˆ’0.302 ns | âˆ’0.029 ns | **+0.007 ns** |
+| TNS | âˆ’504.017 ns | âˆ’0.493 ns | **0 ns** |
+| Violating paths | 9,333 | 59 | **0** |
+
+Evidence: [initial route hold](speed_area_opt_github/OUTPUTS/reports/04.route/initial_route_hold_hold.summary.rpt) Â· [RouteOpt baseline](speed_area_opt_github/OUTPUTS/reports/05.post_route_opt/route_opt_baselibe_hold_hold.summary.rpt) Â· [final hold](speed_area_opt_github/OUTPUTS/reports/06.filler/final_post_filler_hold.summary.rpt) Â· [final setup](speed_area_opt_github/OUTPUTS/reports/06.filler/final_post_filler.summary.rpt)
+
+## Physical implementation flow
+
+```mermaid
+flowchart LR
+    A[Mapped netlist + SDC] --> B[Import and floorplan]
+    B --> C[Power planning]
+    C --> D[Placement and legalization]
+    D --> E[CTS and post-CTS optimization]
+    E --> F[Global and detailed routing]
+    F --> G[Post-route hold optimization]
+    G --> H[Filler insertion and verification]
+```
+
+| Floorplan and power grid | Placement | Clock network |
+|:---:|:---:|:---:|
+| <img src="LAYOUT/01.%20floorplan.png" alt="Floorplan and power grid" width="240"> | <img src="LAYOUT/02.%20placement.png" alt="Placed standard cells" width="240"> | <img src="LAYOUT/04.%20clock-tree.png" alt="Physical clock network view" width="240"> |
+
+| Routed detail | High-density routing detail |
+|:---:|:---:|
+| <img src="LAYOUT/09.%20post-route-zoom.png" alt="Routed layout close-up" width="360"> | <img src="LAYOUT/10.%20highest-density-zoom.png" alt="High-density routing close-up" width="360"> |
+
+See [Implementation Flow](DOCS/IMPLEMENTATION_FLOW.md) for stage decisions, checkpoints and report links.
+
+## Design and implementation environment
+
+- **Top:** `CNN_Inference_Engine`
+- **Technology:** GPDK045, 45 nm, standard cells; no hard macros
+- **Tools:** Cadence Genus 25.12-s067_1 (synthesis handoff), Innovus 25.12-s079_1 (physical implementation)
+- **Architecture:** 864 processing elements (9 Ă— 96), 16-bit datapath, 9 line memories, one primary clock domain
+- **MMMC:** slow-library setup / fast-library hold, shared nominal RC corner
+- **Scope:** emphasis on netlist-to-layout implementation and physical timing closure; original RTL is not claimed as original work here.
+
+## Repository guide
+
+| Location | Contents |
+|---|---|
+| [SCRIPTS](speed_area_opt_github/SCRIPTS/) | Recovered Tcl implementation stages and portable setup |
+| [INPUTS/syn2pd](speed_area_opt_github/INPUTS/syn2pd/) | SDC, MMMC, synthesis handoff configuration and reports |
+| [OUTPUTS/reports](speed_area_opt_github/OUTPUTS/reports/) | Archived reports by implementation stage |
+| [LAYOUT](LAYOUT/) | Innovus screenshots of the completed flow |
+| [DOCS](DOCS/) | Engineering notes and verification boundaries |
+
+### Start here
+
+- [Design overview](DOCS/DESIGN_OVERVIEW.md)
+- [Implementation flow](DOCS/IMPLEMENTATION_FLOW.md)
+- [Final metrics and source reports](DOCS/FINAL_METRICS.md)
+- [Timing closure analysis](DOCS/TIMING_CLOSURE.md)
+- [Reproducibility and setup](DOCS/REPRODUCIBILITY.md)
+- [Verification limitations](DOCS/VERIFICATION_LIMITATIONS.md)
+- [Archive provenance](DOCS/ARCHIVE_PROVENANCE.md)
+- [Package validation](DOCS/VALIDATION.md)
+
+The original physical flow was executed and the Tcl was reconstructed from the executed commands, with additional commands for reporting and replay safety. This package normalizes the filesystem paths; that portable version has not been independently rerun in Innovus.
+
+The repository excludes licensed PDK assets, tool databases, upstream RTL pending redistribution clearance, and the 199.17 MiB gate-level netlist. It is a reviewable engineering portfolio; a full replay requires authorized local inputs and the Cadence environment.

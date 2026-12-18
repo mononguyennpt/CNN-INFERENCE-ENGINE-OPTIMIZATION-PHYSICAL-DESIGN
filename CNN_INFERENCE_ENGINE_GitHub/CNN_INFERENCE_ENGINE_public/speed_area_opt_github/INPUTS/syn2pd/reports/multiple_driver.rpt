@@ -1,0 +1,18 @@
+
+ 	 Check Design Report (c)
+	 ------------------- 
+
+ Multidriven Port(s)/Pin(s)
+--------------------------
+
+No multidriven combinational pin in 'CNN_Inference_Engine'
+
+No multidriven sequential pin in 'CNN_Inference_Engine'
+
+No multidriven hierarchical pin in 'CNN_Inference_Engine'
+
+No multidriven ports in 'CNN_Inference_Engine'
+
+No multidriven unloaded nets in 'CNN_Inference_Engine'
+
+  Done Checking the design.

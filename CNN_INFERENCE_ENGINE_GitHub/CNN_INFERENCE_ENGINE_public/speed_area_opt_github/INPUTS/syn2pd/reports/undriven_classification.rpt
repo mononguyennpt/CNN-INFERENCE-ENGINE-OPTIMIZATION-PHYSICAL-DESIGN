@@ -1,0 +1,9 @@
+Design: CNN_Inference_Engine
+Stage: Post-Optimization
+Total hierarchical undriven pins: 14064
+Zero fanout: 14064
+Nonzero fanout: 0
+Unknown fanout: 0
+CNN_Inference_Engine/kpu_inst/BIAS_Bus_packed : 128
+CNN_Inference_Engine/kpu_inst/LM_INPUTS_packed : 128
+CNN_Inference_Engine/kpu_inst/WEIGHTS_packed : 13808

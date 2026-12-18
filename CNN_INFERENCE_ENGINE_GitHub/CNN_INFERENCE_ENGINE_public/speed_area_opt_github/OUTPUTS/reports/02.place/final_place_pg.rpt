@@ -1,0 +1,46 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Tue Dec 15 13:11:29 2026
+
+Design Name: CNN_Inference_Engine
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (2776.6000, 2775.9000)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+Use 8 pthreads
+*** 13:11:30 *** Building data for Net VSS
+*** 13:11:30 *** Building data for Net VDD
+*** 13:11:30 *** Building data for Net VSS
+*** 13:11:30 *** Building data for Net VDD
+Net FClast[5]: Found a geometry with bounding box (1581.47,-0.04) (1581.54,1.46) outside the design boundary.
+Violations for such geometries will be reported.
+Net FClast[7]: Found a geometry with bounding box (1583.27,-0.04) (1583.34,1.27) outside the design boundary.
+Violations for such geometries will be reported.
+Net layer_config_valid: Found a geometry with bounding box (1582.47,-0.04) (1582.54,0.13) outside the design boundary.
+Violations for such geometries will be reported.
+Net FClast[6]: Found a geometry with bounding box (1580.27,-0.04) (1580.34,0.13) outside the design boundary.
+Violations for such geometries will be reported.
+Net layer_config_ack: Found a geometry with bounding box (1596.27,-0.04) (1596.34,1.46) outside the design boundary.
+Violations for such geometries will be reported.
+Net start: Found a geometry with bounding box (1578.47,-0.04) (1578.54,1.27) outside the design boundary.
+Violations for such geometries will be reported.
+*** 13:11:40 *** Building data for Net clk
+Net rst: Found a geometry with bounding box (1578.66,-0.04) (1578.74,29.01) outside the design boundary.
+Violations for such geometries will be reported.
+*** 13:11:40 *** Building data for Net clk
+*** 13:11:40 *** Building data for Net clk
+Net clk: Found a geometry with bounding box (-0.04,1386.87) (0.14,1386.94) outside the design boundary.
+Violations for such geometries will be reported.
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Tue Dec 15 13:11:44 2026
+Time Elapsed: 0:00:15.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:01:03  MEM: 1277.941M)
+

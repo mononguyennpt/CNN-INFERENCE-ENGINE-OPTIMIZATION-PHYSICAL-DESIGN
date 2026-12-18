@@ -1,0 +1,42 @@
+
+Design: CNN_Inference_Engine
+Technology: GPDK045
+Tool: Cadence Genus 25.12-s067_1
+Target Frequency: 140 MHz
+Clock Period: 7.142857 ns
+Operating Condition: slow
+
+Metric                         Mapped          Optimized
+------------------------------------------------------------
+Leaf Instances                 1268397         1226734
+Sequential Instances           288309          288309
+Combinational Instances        980088          938425
+Cell Area (um2)                 4763412.261     4649834.779
+Setup WNS (ps)                 0.2             0.0
+Setup TNS (ps)                 0.0             0.0
+Setup Violating Paths          0               0
+Total Power (mW)               613.208         606.601
+
+Post-Optimization Validation
+------------------------------------------------------------
+Max Capacitance Violations:    0
+Max Transition Violations:     0
+Max Fanout Violations:         0
+Timing Intent Violations:      0
+Unresolved References:         0
+Combinational Loops:           0
+Unconstrained Paths:           None reported
+Hierarchical Undriven Pins:    14064
+Hierarchical Pins With Fanout: 0
+Unloaded Port Bits:            5
+
+Instance Count Reduction:      3.28 percent
+Cell Area Reduction:           2.38 percent
+Estimated Power Reduction:     1.08 percent
+
+Power Method: Pre-layout vectorless estimation
+Hold Timing: Not verified
+Formal Equivalence: Not performed
+RTL Verification: 28 PASS / 3 FAIL
+Physical Sign-off: Not performed
+
